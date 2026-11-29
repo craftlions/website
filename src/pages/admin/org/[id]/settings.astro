@@ -136,7 +136,7 @@ const submitted = submittedValues(Astro.locals, settingsResult);
 			<p class="measure text-sm text-fg-muted">
 				How this client is named in the admin area and on their dashboard.
 			</p>
-			<div class="box auto-grid" style="--grid-min: 24rem">
+			<div class="box auto-grid" style="--grid-min: 24rem;">
 				<Field
 					label="Name"
 					name="name"
@@ -164,7 +164,7 @@ const submitted = submittedValues(Astro.locals, settingsResult);
 				The budget the client dashboard compares invoices against, and the
 				Stripe customer whose invoices belong to this client.
 			</p>
-			<div class="box auto-grid" style="--grid-min: 24rem">
+			<div class="box auto-grid" style="--grid-min: 24rem;">
 				<Field
 					label="Yearly budget (EUR)"
 					name="yearlyBudget"
@@ -226,7 +226,7 @@ const submitted = submittedValues(Astro.locals, settingsResult);
 			method="POST"
 			action={actions.updateOrganizationSlug}
 			class="box auto-grid"
-			style="--grid-min: 24rem"
+			style="--grid-min: 24rem;"
 			data-client-url-form
 		>
 			<input type="hidden" name="organizationId" value={organization.id}>

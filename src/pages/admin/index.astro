@@ -218,7 +218,7 @@ const isOnboardOpen = Boolean(onboardResult?.error) || ledger.length === 0;
 				aria-label="Onboard client"
 				hidden={!isOnboardOpen}
 				class="box auto-grid"
-				style="--grid-min: 24rem"
+				style="--grid-min: 24rem;"
 			>
 				<Field
 					label="Client name"
@@ -273,7 +273,7 @@ const isOnboardOpen = Boolean(onboardResult?.error) || ledger.length === 0;
 			<div
 				class="with-sidebar ledger-toolbar"
 				data-side="end"
-				style="--sidebar-width: 16rem; --sidebar-space: var(--space-xs)"
+				style="--sidebar-width: 16rem; --sidebar-space: var(--space-xs);"
 			>
 				<p role="status" class="text-sm text-fg-muted" data-client-count>
 					{ledger.length} {ledger.length === 1 ? "client" : "clients"}
