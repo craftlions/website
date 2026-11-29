@@ -1,5 +1,7 @@
 amends "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
 
+import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Builtins.pkl"
+
 local workflows = List(".github/workflows/*.yaml", ".github/workflows/*.yml", ".github/dependabot.y*ml")
 
 local linters = new Mapping<String, Step> {
@@ -44,6 +46,7 @@ hooks {
 			["fnox-scan"] {
 				check = "fnox scan --values --staged"
 			}
+			["hk-validate"] = Builtins.hk_validate
 		}
 	}
 	["check"] {
