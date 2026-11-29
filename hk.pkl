@@ -2,7 +2,7 @@ amends "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.
 
 import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Builtins.pkl"
 
-local workflows = List(".github/workflows/*.yaml", ".github/workflows/*.yml", ".github/dependabot.y*ml")
+local workflows = List(".github/workflows/*.yaml", ".github/workflows/*.yml", ".github/workflows/actions.lock", ".github/dependabot.y*ml")
 
 local linters = new Mapping<String, Step> {
 	["jactionlint"] {
