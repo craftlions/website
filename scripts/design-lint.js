@@ -287,7 +287,7 @@ const baselineGate = new RegExp(
 		"@property",
 		"@function",
 		"@view-transition",
-		"(?<![\\w-])(?:if|anchor|anchor-size|round|mod|calc-size|contrast-color|sibling-index|sibling-count)\\(",
+		"(?<![\\w-])(?:if|anchor|anchor-size|calc-size|contrast-color|sibling-index|sibling-count)\\(",
 		"attr\\([^)]*type\\(",
 		"\\(\\s*from\\s",
 		"(?<![\\w-])(?:anchor-name|position-anchor|position-area|position-try(?:-[\\w-]+)?|field-sizing|font-size-adjust|transition-behavior|interpolate-size|reading-flow|animation-timeline|view-timeline(?:-[\\w-]+)?|scroll-timeline(?:-[\\w-]+)?|text-box(?:-[\\w-]+)?)(?![\\w-])",
