@@ -1,5 +1,5 @@
 import type { Db } from "./database.ts";
-import { drizzleAdapter } from "@better-auth/drizzle-adapter";
+import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import { dash } from "@better-auth/infra";
 import { betterAuth } from "better-auth/minimal";
 import { admin, oAuthProxy, organization } from "better-auth/plugins";
@@ -27,6 +27,9 @@ export function createAuth(env: Cloudflare.Env, db: Db) {
 			},
 		},
 		advanced: {
+			database: {
+				joins: true,
+			},
 			ipAddress: {
 				ipAddressHeaders: ["cf-connecting-ip"],
 				ipv6Subnet: 64,
