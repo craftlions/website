@@ -169,10 +169,9 @@ const walkAstroAst = (node, file, source, lineOf, out) => {
 		node.openingElement?.name?.name?.toLowerCase() === "style"
 	) {
 		for (const child of node.children ?? []) {
-			if (child.type === "JSXText" && typeof child.start === "number") {
-				const css = source.slice(child.start, child.end);
-				scanCss(file, css, child.start, lineOf, out);
-			}
+			if (child.type !== "JSXText" || typeof child.start !== "number") continue;
+			const css = source.slice(child.start, child.end);
+			scanCss(file, css, child.start, lineOf, out);
 		}
 		return;
 	}

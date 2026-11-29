@@ -559,10 +559,9 @@ const itemScore = (item: RankItem, terms: string[]) => {
 		let primary = false;
 		for (const field of item.fields) {
 			const score = termScore(term, field) * (field.primary ? 1 : 0.6);
-			if (score > best) {
-				best = score;
-				primary = field.primary;
-			}
+			if (score <= best) continue;
+			best = score;
+			primary = field.primary;
 		}
 		if (best === 0) return undefined;
 		total += best;
