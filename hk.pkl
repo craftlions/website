@@ -13,6 +13,13 @@ local linters = new Mapping<String, Step> {
 		check_diff = "hk util sarif-diff -- jactionlint --no-online --strict-exit --format sarif {{files}}"
 		fix = "jactionlint --no-online --strict-exit --fix {{files}}"
 	}
+	["gh-actions-lock"] = (Builtins.gh_actions_lock) {
+		fix = """
+			gh-actions-lock --verify-local >/dev/null 2>&1 && exit 0
+			gh-actions-lock --no-interactive --no-narrow || exit
+			gh-actions-lock --verify-local
+			"""
+	}
 	["design-lint"] {
 		glob = List("src/**/*.astro", "src/**/*.ts", "src/**/*.css", "DESIGN.md")
 		check = "aubr design:lint"

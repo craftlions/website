@@ -5,6 +5,7 @@ aube = "2.11.1"
 hk = "2.15.0"
 jactionlint = "2.7.0"
 "aqua:koalaman/shellcheck" = "0.11.0"
+"aqua:github/gh-actions-lock" = "0.5.1"
 node = "26.13.1"
 fnox = { version = "1.50.0", workflow = "release.yml" }
 
@@ -25,7 +26,7 @@ run = "aubr dev"
 
 [tasks."actions:lock"]
 description = "Regenerate .github/workflows/actions.lock, keeping the commit SHA pins in the workflows"
-run = "gh actions-lock --no-interactive --no-narrow"
+run = "gh-actions-lock --no-interactive --no-narrow"
 
 [tasks."db:check"]
 description = "Check the Drizzle migrations with the direct database URL from fnox"
