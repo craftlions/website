@@ -1,4 +1,4 @@
-min_version = "2026.11.15"
+min_version = "2026.12.3"
 
 [tools]
 aube = "2.11.3"
