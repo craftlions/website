@@ -22,7 +22,7 @@ Both use `sslmode=verify-full` and leave `sslrootcert` out:
 
 ## How it works
 
-- [fnox](https://fnox.jdx.dev) 1.48.0, pinned in `mise.toml`, stores each value age-encrypted in the committed `fnox.toml`. The age key is `~/.config/fnox/age.txt` on the owner's machine.
+- [fnox](https://fnox.jdx.dev), pinned in `mise.toml`, stores each value age-encrypted in the committed `fnox.toml`. The age key is `~/.config/fnox/age.txt` on the owner's machine.
 - `fnox.toml` sets `env = "exec"`, so no value enters an interactive shell, and `if_missing = "error"`, so a value that does not decrypt stops the command.
 - mise reads fnox through `[secrets.fnox]`. A task receives only the keys in its `secrets` list, and mise prints `[redacted]` wherever a value appears in its output. A task's dependencies receive nothing.
   - `mise run dev` gets the three Worker secrets and the PgBouncer URL and runs `aubr dev` (owner only).
