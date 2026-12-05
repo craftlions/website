@@ -52,6 +52,9 @@ const {
 				display: grid;
 			}
 			& > a > :global(svg) {
+				/* biome-ignore lint/suspicious/useBaseline: enhancement: the logo
+				   holds its place through the cross-fade between pages; without it
+				   the logo fades with the page. */
 				view-transition-name: nav-logo;
 				block-size: 2.25rem;
 			}

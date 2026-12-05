@@ -33,6 +33,7 @@ aubx astro sync
 
 - What a page needs to work is Baseline Widely available: `browserslist("baseline widely available")` in `astro.config.ts` sets the lightningcss targets; use those features without fallbacks.
 - Use a newer feature only where a browser without it still works: mark it `/* enhancement: what is lost without it */` when only polish is lost, as `hidden="until-found"` loses find in page, or keep the Widely available way beside it and mark it `/* fallback: … */`, as `ConfirmAction` opens its dialog with `showModal()` where invoker commands are missing. In markup write `{/* … */}`, in scripts `// …`.
+- In CSS, Biome's `useBaseline` reports such a feature: write the marker as the reason of its suppression, `/* biome-ignore lint/suspicious/useBaseline: enhancement: … */`, above each declaration, because one above a rule does not reach the declarations inside it. Where the rule is wrong for this site, give the reason instead, as `text-wrap: balance` does. `aubr design:lint` gates the features `useBaseline` does not report yet, which take the plain marker.
 - Never put layout in a rule that browsers without the feature drop whole (`@scope`, `@function`) without that fallback; a dropped rule is a broken page, not lost polish.
 - Check a feature's status in `web-features` or the modern-web-guidance guide, not from memory.
 

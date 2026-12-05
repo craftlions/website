@@ -447,6 +447,9 @@ const idleStatus =
 			& [role="listbox"] {
 				min-block-size: 0;
 				overflow-y: auto;
+				/* biome-ignore lint/suspicious/useBaseline: enhancement: scrolling
+				   past the last option stops there; Safari scrolls the page behind
+				   the palette. */
 				overscroll-behavior: contain;
 			}
 			& :global([role="group"]) {

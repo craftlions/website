@@ -34,12 +34,13 @@
 		text-transform: uppercase;
 	}
 
-	/* enhancement: prose avoids a short last line (Chrome 117, Safari 26);
-	   Firefox wraps it as before. Set on the prose elements, not inherited
-	   from the body into every label, cell and control. */
 	p,
 	li,
 	dd {
+		/* biome-ignore lint/suspicious/useBaseline: enhancement: prose avoids a
+		   short last line (Chrome 117, Safari 26); Firefox wraps it as before.
+		   Set on the prose elements, not inherited from the body into every
+		   label, cell and control. */
 		text-wrap: pretty;
 	}
 
@@ -55,6 +56,9 @@
 	h1,
 	h2,
 	h3 {
+		/* biome-ignore lint/suspicious/useBaseline: text-wrap: balance is
+		   Widely available (web-features text-wrap-balance); the rule checks
+		   the text-wrap shorthand, which is only newly available. */
 		text-wrap: balance;
 	}
 
@@ -74,6 +78,8 @@
 		max-inline-size: min(var(--dialog), 100% - 2rem);
 		margin: auto;
 		background-color: var(--canvas);
+		/* biome-ignore lint/suspicious/useBaseline: enhancement: scrolling past
+		   the dialog's end stops there; Safari scrolls the page behind it. */
 		overscroll-behavior: contain;
 
 		&[open] {
@@ -81,6 +87,8 @@
 		}
 		&::backdrop {
 			overflow: hidden;
+			/* biome-ignore lint/suspicious/useBaseline: enhancement: scrolling on
+			   the backdrop stops there; Safari scrolls the page behind it. */
 			overscroll-behavior: contain;
 			background-color: color-mix(in oklab, var(--canvas) 80%, transparent);
 		}

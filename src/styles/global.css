@@ -16,8 +16,8 @@
 @import "./utilities.css";
 
 @media (prefers-reduced-motion: no-preference) {
-	/* enhancement: the cross-fade between pages (Chrome 126, Safari 18.2);
-	   Firefox changes pages without it. */
+	/* biome-ignore lint/suspicious/useBaseline: enhancement: the cross-fade
+	   between pages (Chrome 126, Safari 18.2); Firefox changes pages without it. */
 	@view-transition {
 		navigation: auto;
 	}

@@ -108,7 +108,8 @@ for (const file of globSync("src/**/*.astro")) {
 // blocks and declarations that know their line, the selectors and at-rules
 // around them, and the comments that start or end on each line, which can
 // carry an exception: /* constant: why */, /* physical: why */, or for a newer
-// feature /* enhancement: what is lost without it */ or /* fallback: … */.
+// feature /* enhancement: what is lost without it */ or /* fallback: … */,
+// also as the reason of a biome-ignore for lint/suspicious/useBaseline.
 const parseCss = (source, firstLine) => {
 	const blocks = [];
 	const declarations = [];
@@ -273,32 +274,26 @@ const rest = (value, names, words) =>
 		.replace(/\s-(?=\s)|[\s(),*/+]/g, "");
 const numbers = String.raw`(?<![\w.])-?\d*\.?\d+(?![\w.%])`;
 const functions = String.raw`(?<![\w-])(?:calc|min|max|clamp|minmax|repeat)(?=\()`;
-// Features that are not Baseline Widely available (web-features, November
-// 2026). A browser without one drops the declaration, or the whole rule, so
-// each use carries a marker on its line, on the line above, or above its
-// rule: /* enhancement: what is lost without it */ when only polish is lost,
-// /* fallback: … */ when the Widely available way stays beside it. A rule in
-// wholeRuleGate is dropped whole and can hold layout, so it takes only a
-// fallback. Move a feature out of the list once it is Widely available.
+// Biome's lint/suspicious/useBaseline reports CSS features that are not
+// Baseline Widely available; each use carries its suppression with the reason
+// /* biome-ignore lint/suspicious/useBaseline: enhancement: what is lost
+// without it */ when only polish is lost, or fallback: … when the Widely
+// available way stays beside it. These are the features it does not report
+// yet (biome 2.6.10, web-features November 2026); a use carries the same
+// marker as a plain /* enhancement: … */ or /* fallback: … */ comment on its
+// line, on the line above, or above its rule. Drop a feature once useBaseline
+// reports it or it is Widely available.
 const baselineGate = new RegExp(
 	[
-		"@scope",
-		"@starting-style",
-		"@property",
-		"@function",
-		"@view-transition",
-		"(?<![\\w-])(?:if|anchor|anchor-size|calc-size|contrast-color|sibling-index|sibling-count)\\(",
+		"(?<![\\w-])(?:if|contrast-color|sibling-index|sibling-count)\\(",
 		"attr\\([^)]*type\\(",
 		"\\(\\s*from\\s",
-		"(?<![\\w-])(?:anchor-name|position-anchor|position-area|position-try(?:-[\\w-]+)?|field-sizing|font-size-adjust|transition-behavior|interpolate-size|reading-flow|animation-timeline|view-timeline(?:-[\\w-]+)?|scroll-timeline(?:-[\\w-]+)?|text-box(?:-[\\w-]+)?)(?![\\w-])",
 		"(?<![\\w-])allow-discrete(?![\\w-])",
-		"text-wrap(?:-style)?: pretty",
-		":open(?![\\w-])",
-		":popover-open",
 		":interest",
-		"ui-sans-serif",
 	].join("|"),
 );
+// A rule browsers drop whole can hold layout, so whichever check reports it,
+// it takes only a fallback.
 const wholeRuleGate = /^@(?:scope|function)/;
 
 const layerOrder = (text = "") =>
@@ -339,14 +334,16 @@ for (const {
 			ends.get(parents.at(-1)?.line - 1),
 		]
 			.join("")
-			.match(/\/\* (enhancement|fallback):/)?.[1];
+			.match(
+				/\/\*\s*(?:biome-ignore lint\/suspicious\/useBaseline:\s*)?(enhancement|fallback):/,
+			)?.[1];
 	const gate = (node, text) => {
-		if (!baselineGate.test(text)) return;
 		const whole = wholeRuleGate.test(text);
+		if (!whole && !baselineGate.test(text)) return;
 		const found = marker(node);
 		if (whole ? found !== "fallback" : !found) {
 			violations.push(
-				`${file}:${node.line}  ${text} → a Baseline Widely available feature; or keep it where a browser without it still works, marked on its line or above its rule with ${whole ? "/* fallback: … */ and the Widely available way beside it, because this rule is dropped whole" : "/* enhancement: what is lost without it */, or /* fallback: … */ with the Widely available way beside it"}  (AGENTS.md#browser-support)`,
+				`${file}:${node.line}  ${text} → a Baseline Widely available feature; or keep it where a browser without it still works, marked on its line or above its rule with ${whole ? "/* biome-ignore lint/suspicious/useBaseline: fallback: … */ and the Widely available way beside it, because this rule is dropped whole" : "/* enhancement: what is lost without it */, or /* fallback: … */ with the Widely available way beside it"}  (AGENTS.md#browser-support)`,
 			);
 		}
 	};

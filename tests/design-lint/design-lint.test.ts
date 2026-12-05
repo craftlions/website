@@ -41,7 +41,7 @@ const rejected: Record<string, string> = {
 	"unmarked-markup-feature": 'hidden="until-found" → mark it',
 	"container-query": "container-type: inline-size → no container queries",
 	"window-media-query": "no window-width media queries",
-	"unmarked-css-feature": "text-box: trim-both cap alphabetic → a Baseline",
+	"unmarked-css-feature": "color: contrast-color(var(--canvas)) → a Baseline",
 	"scope-without-fallback": "because this rule is dropped whole",
 	"raw-color": "color: #336699 → var(--token)",
 };

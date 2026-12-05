@@ -102,6 +102,8 @@
 	}
 
 	textarea {
+		/* biome-ignore lint/suspicious/useBaseline: enhancement: a textarea
+		   resizes only in height; Safari on iOS has no resize handle. */
 		resize: vertical;
 	}
 

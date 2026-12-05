@@ -1,7 +1,9 @@
 @layer components {
 	.lint-fixture {
 		padding-block: var(--space-2xs);
-		/* enhancement: the text box trims to the cap height where supported */
+		/* biome-ignore lint/suspicious/useBaseline: enhancement: the text box trims to the cap height where supported */
 		text-box: trim-both cap alphabetic;
+		/* enhancement: the text takes the color that contrasts most with the canvas */
+		color: contrast-color(var(--canvas));
 	}
 }

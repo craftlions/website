@@ -121,6 +121,9 @@
         "useSetMethods": "error",
         "useValidCharacterComparison": "error",
         "useValidNamespaceImports": "error"
+      },
+      "suspicious": {
+        "useBaseline": "error"
       }
     },
     "domains": {
