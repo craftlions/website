@@ -1,6 +1,8 @@
 import type { Db } from "./database.ts";
 
 export class DomainError extends Error {
+	override name = "DomainError";
+
 	constructor(
 		public code:
 			| "AlreadyExists"
@@ -10,8 +12,9 @@ export class DomainError extends Error {
 			| "NotFound"
 			| "Validation",
 		message: string,
+		options?: ErrorOptions,
 	) {
-		super(message);
+		super(message, options);
 	}
 }
 
