@@ -10,14 +10,14 @@
     "deploy": "astro build && cf deploy --prebuilt",
     "dev": "astro dev",
     "preview": "astro build && astro preview",
-    "types": "cf workers types --include-runtime",
+    "types": "cf workers types",
     "comment:lint": "node scripts/comment-lint.js",
     "design:lint": "node scripts/design-lint.js",
     "a11y": "playwright test tests/a11y.spec.ts",
     "design:test": "playwright test tests/design",
     "e2e": "playwright test tests/e2e",
     "unit": "node --test tests/unit tests/design-lint",
-    "cf-check": "cf workers types --include-runtime && git diff --exit-code -- .cloudflare/types"
+    "cf-check": "cf workers types && git diff --exit-code -- .cloudflare/types"
   },
   "devDependencies": {
     "@astrojs/cloudflare": "15.0.0-beta.6",
