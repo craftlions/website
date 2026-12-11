@@ -27,15 +27,16 @@
     "@astrojs/sitemap": "3.7.8",
     "@astrojs/ts-content-mapper": "0.2.1",
     "@axe-core/playwright": "4.14.1",
-    "@better-auth/drizzle-adapter": "1.8.0-beta.12",
+    "@better-auth/core": "1.8.0-beta.13",
+    "@better-auth/drizzle-adapter": "1.8.0-beta.13",
     "@better-auth/infra": "0.4.34",
     "@biomejs/biome": "2.6.10",
     "@cloudflare/vite-plugin": "2.0.3",
     "@playwright/test": "1.65.2",
     "@types/node": "26.6.11",
     "astro": "7.5.1",
-    "auth": "1.8.0-beta.12",
-    "better-auth": "1.8.0-beta.12",
+    "auth": "1.8.0-beta.13",
+    "better-auth": "1.8.0-beta.13",
     "browserslist": "4.29.6",
     "cf": "1.1.0",
     "drizzle-kit": "1.0.0-rc.6",
@@ -49,6 +50,7 @@
     "vite": "8.4.2"
   },
   "overrides": {
+    "@better-auth/utils": "0.5.2",
     "zod": "4.6.7"
   }
 }
