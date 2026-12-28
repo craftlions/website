@@ -13,7 +13,7 @@ declare namespace Cloudflare {
 }
 interface Env extends Cloudflare.Env {}
 
-// Runtime types generated with workerd@1.20261217.1 2026-12-08 nodejs_compat
+// Runtime types generated with workerd@1.20261217.1 2026-12-17 nodejs_compat
 // Begin runtime types
 /*! *****************************************************************************
 Copyright (c) Cloudflare. All rights reserved.
@@ -2856,6 +2856,7 @@ interface Socket {
     get opened(): Promise<SocketInfo>;
     get upgraded(): boolean;
     get secureTransport(): "on" | "off" | "starttls";
+    get protocol(): "tcp" | "udp";
     close(): Promise<void>;
     startTls(options?: TlsOptions): Socket;
 }
