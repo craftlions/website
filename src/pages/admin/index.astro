@@ -460,11 +460,12 @@ const isOnboardOpen = Boolean(onboardResult?.error) || ledger.length === 0;
 			);
 			const count = this.querySelector<HTMLElement>("[data-client-count]");
 			const empty = this.querySelector<HTMLElement>("[data-client-empty]");
+
+			if (!input || !count || !empty) return;
+
 			const rows = [
 				...this.querySelectorAll<HTMLElement>("[data-client-name]"),
 			];
-
-			if (!input || !count || !empty) return;
 
 			input.addEventListener("input", () => {
 				const query = input.value.trim().toLocaleLowerCase("en");

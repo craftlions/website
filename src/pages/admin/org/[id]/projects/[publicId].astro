@@ -99,9 +99,9 @@ if (!project) {
 	return Astro.redirect(`/admin/org/${organization.id}/projects`);
 }
 
-const settledStates = ["accepted", "cancelled"];
+const settledStates = new Set(["accepted", "cancelled"]);
 const openPhaseCount = project.phases.filter(
-	(phase) => !settledStates.includes(phase.state),
+	(phase) => !settledStates.has(phase.state),
 ).length;
 
 const createResult = Astro.getActionResult(actions.createPhase);
@@ -154,7 +154,7 @@ const phases = project.phases
 	.map((phase) => ({
 		...phase,
 		components: buildPhaseComponents(phase),
-		settled: settledStates.includes(phase.state),
+		settled: settledStates.has(phase.state),
 	}))
 	.toSorted((a, b) => Number(a.settled) - Number(b.settled));
 ---

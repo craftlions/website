@@ -69,7 +69,6 @@ const scanPkl = (source, lineOf, out) => {
 
 	while (i < end) {
 		const c = source[i];
-		const next = source[i + 1];
 
 		if (c === '"') {
 			if (source[i + 1] === '"' && source[i + 2] === '"') {
@@ -86,6 +85,7 @@ const scanPkl = (source, lineOf, out) => {
 			continue;
 		}
 
+		const next = source[i + 1];
 		if (c === "/" && next === "/") {
 			const start = i;
 			let commentEnd = source.indexOf("\n", i + 2);

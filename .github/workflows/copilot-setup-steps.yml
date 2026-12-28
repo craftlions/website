@@ -19,6 +19,7 @@ defaults:
 
 jobs:
   copilot-setup-steps:
+    name: Copilot Setup Steps
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     permissions:

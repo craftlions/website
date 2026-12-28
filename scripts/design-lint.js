@@ -203,7 +203,7 @@ const forced = ({ parents }) =>
 		/^@media \(forced-colors: active\)/.test(prelude),
 	);
 const classesIn = (selector) =>
-	[...selector.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)].map(([, name]) => name);
+	[...selector.matchAll(/\.(-?[_a-z][\w-]*)/gi)].map(([, name]) => name);
 
 // The layout vocabulary, and the custom properties each primitive declares
 // with its default on itself; nothing else may tune a primitive.
@@ -1047,12 +1047,12 @@ for (const file of globSync("src/**/*.astro")) {
 	for (const { 0: match, 1: text, index } of source.matchAll(
 		/(?<![\w-])(?:class|\w*Class)(?::list)?=(?:"([^"]*)"|\{)|className = |classList\.\w+\(/g,
 	)) {
-		// A script's className and classList take class names only.
-		const script = !match.endsWith("{");
 		if (text !== undefined) {
 			strings.push([text, index, true]);
 			continue;
 		}
+		// A script's className and classList take class names only.
+		const script = !match.endsWith("{");
 		let depth = match.endsWith("{") ? 1 : 0;
 		let end = index + match.length;
 		while (end < source.length && (depth > 0 || !/[;\n)]/.test(source[end]))) {

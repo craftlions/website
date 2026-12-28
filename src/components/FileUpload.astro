@@ -16,7 +16,7 @@ const { organizationId } = Astro.props;
 	data-max-size={maxFileSize}
 	data-max-label={formatBytes(maxFileSize)}
 >
-	<form class="box stack" data-space="xs">
+	<form method="post" class="box stack" data-space="xs">
 		<Field
 			label="Files"
 			name="files"
@@ -73,11 +73,13 @@ const { organizationId } = Astro.props;
 			);
 			const status = this.querySelector('[role="status"]');
 			const alert = this.querySelector('[role="alert"]');
-			const endpoint = this.dataset.endpoint;
-			const maxSize = Number(this.dataset.maxSize);
 
 			if (!form || !input || !replace || !submit || !status || !alert) return;
+
+			const endpoint = this.dataset.endpoint;
 			if (!endpoint) return;
+
+			const maxSize = Number(this.dataset.maxSize);
 
 			const upload = async (file: File, index: number, total: number) => {
 				const name =
