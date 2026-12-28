@@ -75,10 +75,7 @@ export const projectStatus: Record<
 export type ProjectTransitionTarget = "active" | "completed" | "archived";
 
 export type ProjectTransitionEvent =
-	| "activated"
-	| "completed"
-	| "reopened"
-	| "archived";
+	"activated" | "completed" | "reopened" | "archived";
 
 export const projectTransitions: Record<
 	ProjectState,

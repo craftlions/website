@@ -1,8 +1,7 @@
 import type { SafeResult } from "astro:actions";
 
 export type BannerMessage =
-	| string
-	| { text: string; link?: { label: string; href: string } | undefined };
+	string | { text: string; link?: { label: string; href: string } | undefined };
 
 export const successMessage = <TData>(
 	result: SafeResult<Record<string, unknown>, TData> | undefined,

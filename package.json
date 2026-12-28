@@ -29,7 +29,7 @@
     "@better-auth/core": "1.8.0-beta.13",
     "@better-auth/drizzle-adapter": "1.8.0-beta.13",
     "@better-auth/infra": "0.4.36",
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.12",
     "@cloudflare/vite-plugin": "2.0.3",
     "@playwright/test": "1.66.0",
     "@types/node": "26.6.12",
