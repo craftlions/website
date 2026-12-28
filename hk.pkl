@@ -5,14 +5,7 @@ import "hk:/Builtins.pkl"
 local workflows = List(".github/workflows/*.yaml", ".github/workflows/*.yml", ".github/workflows/actions.lock", ".github/dependabot.y*ml")
 
 local linters = new Mapping<String, Step> {
-	["jactionlint"] {
-		glob = workflows
-		batch = true
-		diagnostic_format = "sarif"
-		check = "jactionlint --no-online --strict-exit --format sarif {{files}}"
-		check_diff = "hk util sarif-diff -- jactionlint --no-online --strict-exit --format sarif {{files}}"
-		fix = "jactionlint --no-online --strict-exit --fix {{files}}"
-	}
+	["arbitre"] = Builtins.arbitre
 	["gh-actions-lock"] = (Builtins.gh_actions_lock) {
 		fix = """
 			gh-actions-lock --verify-local >/dev/null 2>&1 && exit 0
@@ -32,16 +25,16 @@ local linters = new Mapping<String, Step> {
 }
 
 local online = new Mapping<String, Step> {
-	["jactionlint"] {
+	["arbitre"] {
 		glob = workflows
 		batch = true
 		diagnostic_format = "sarif"
-		check = "jactionlint --strict-exit --format sarif {{files}}"
+		check = "arbitre --online --format sarif {{files}}"
 	}
-	["jactionlint-update"] {
+	["arbitre-update"] {
 		glob = workflows
 		batch = true
-		check = "jactionlint update --check {{files}}"
+		check = "arbitre update --check {{files}}"
 	}
 }
 

@@ -92,7 +92,7 @@ git branch -d $1
 
 ```shell
 hk check --all
-jactionlint
+arbitre
 aubx ci-doctor
 aubx gha-budget
 ```
