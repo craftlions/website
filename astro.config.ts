@@ -1,6 +1,5 @@
 import cloudflare from "@astrojs/cloudflare";
 import { cacheCloudflare } from "@astrojs/cloudflare/cache";
-import { satteri } from "@astrojs/markdown-satteri";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import browserslist from "browserslist";
@@ -17,9 +16,6 @@ export default defineConfig({
 		provider: cacheCloudflare(),
 	},
 	compressHTML: "jsx",
-	experimental: {
-		contentIntellisense: true,
-	},
 	prefetch: {
 		prefetchAll: true,
 		defaultStrategy: "hover",
@@ -31,14 +27,6 @@ export default defineConfig({
 	],
 	devToolbar: {
 		enabled: false,
-	},
-	markdown: {
-		processor: satteri({
-			features: {
-				frontmatter: true,
-				gfm: true,
-			},
-		}),
 	},
 	vite: {
 		css: {
