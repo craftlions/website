@@ -13,8 +13,8 @@ importers:
   .:
     devDependencies:
       '@astrojs/cloudflare':
-        specifier: 15.0.0
-        version: 15.0.0(@types/node@26.6.12)(astro@7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(jiti@2.7.0)(workerd@1.20261217.1)(yaml@2.9.1)
+        specifier: 15.0.1
+        version: 15.0.1(@types/node@26.6.12)(astro@7.5.8(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(jiti@2.7.0)(workerd@1.20261217.1)(yaml@2.9.1)
       '@astrojs/compiler-rs':
         specifier: 0.6.0
         version: 0.6.0
@@ -52,8 +52,8 @@ importers:
         specifier: 26.6.12
         version: 26.6.12
       astro:
-        specifier: 7.5.3
-        version: 7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+        specifier: 7.5.8
+        version: 7.5.8(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
       auth:
         specifier: 1.8.0-beta.13
         version: 1.8.0-beta.13(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(drizzle-kit@1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@cloudflare/workers-types@5.20261217.1)(zod@4.6.7))(oxc-parser@0.165.0))(drizzle-orm@1.0.0-rc.6(@cloudflare/workers-types@5.20261217.1)(zod@4.6.7))(jose@6.2.17)(kysely@0.29.9)(magicast@0.5.5)(nanostores@1.5.5)(supports-color@10.2.2)
@@ -100,8 +100,8 @@ packages:
     resolution: {integrity: sha512-dbGUIf6YyX7Rba7pdspLMfixXGz0+0jlcs490FJjeupJHKjACC4kFBpPPSBAUbpCNVuZomr9u1/4F0vNCrHmZQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
-  '@astrojs/cloudflare@15.0.0':
-    resolution: {integrity: sha512-wD6J3UlCgRHuik/v5fXTm2W57CW+4ZvFNoLDuND7T4LuFn4cNXIcgVVgSRSTQBLLf9ttapmvIYmHigP1KzflQg==}
+  '@astrojs/cloudflare@15.0.1':
+    resolution: {integrity: sha512-epQv1jj9YeVsTgz2QT85nIRp3KhROD9yvKUk9dp0Nt9S56K+6LEO0eRB3hH/SdhS/crZ7IrSDQUUiScCChc0Cw==}
     peerDependencies:
       astro: ^7.5.0
 
@@ -176,8 +176,8 @@ packages:
     resolution: {integrity: sha512-OB7vQEBJeSg0qDokeIoDw46FZel383uu8HWC165zhZnEzD/id2fLrIlL7L57KIasGSKmNlTeiKixoWVoRvgVKg==}
     engines: {node: '>=22.12.0'}
 
-  '@astrojs/internal-helpers@0.14.1':
-    resolution: {integrity: sha512-Rwzc8NdRBQAaL+G2W9NyyT6BYrVuaBUPrjSF8hKCr3EG2W/74ALLy6hByL59t8XqJ4if9p1gYr8VITX6Cdtzxw==}
+  '@astrojs/internal-helpers@0.14.2':
+    resolution: {integrity: sha512-d/qsqQs4sg4jgWD8sRhNOYm/tLt6UNFPHR/+AL2gsZnYibPwYHeyWroPNAI+Qar5FSlsBRTFlWDQbPwZmlnpfA==}
 
   '@astrojs/markdown-satteri@0.5.1':
     resolution: {integrity: sha512-/KvJQeFv9nqvdQnG1/8QsLcg2zWlodEFEF/s8b6eykvIIiTaFMA2GzMUOz+bWudAMxuon36/obs9LnhRIjUI+g==}
@@ -186,8 +186,8 @@ packages:
     resolution: {integrity: sha512-jMrUEpFDarDO1KWPvVc9eSa8DSfwBlwEOHwX+8zvZQpiqXRGDxFnOXHsYqV6DP7w+0qIgTr98gS1GdQlm8ypWg==}
     engines: {node: '>=22.23.4'}
 
-  '@astrojs/runtime@0.1.5':
-    resolution: {integrity: sha512-2smueWkFk4XpGB7z9a5k5BIExf4U+1bB8fivFC2tHApTsgUeVMFNS4V90AdJJjhTdYMPPApyEnMMT786hejfrg==}
+  '@astrojs/runtime@0.1.9':
+    resolution: {integrity: sha512-c6L5YPb0fY4REeRy221KCm+YSsa+FCeEjOxOVu0yOWyiylMTLelVIzYKlFLKrXDHAR1JIO4ro6LMLCuClhQzpg==}
 
   '@astrojs/sitemap@3.7.8':
     resolution: {integrity: sha512-lr8eMIai3zuuLKhDMFsiCyw7TzE4yZnoVD75Y8rXRCADeRepu+vVYFHCjFWLy0W2CYHoGALjgHHANCme/9QU0A==}
@@ -199,11 +199,11 @@ packages:
   '@astrojs/ts-content-mapper@0.2.1':
     resolution: {integrity: sha512-RivmaL3S0R1I39rmCOiFJW/K511XXlDJMXyOrMeL/DPJpictXsT+F7qmRqSCYPghAj5sel65uqqR2vmmrkGrzQ==}
 
-  '@astrojs/underscore-redirects@1.0.5':
-    resolution: {integrity: sha512-2aQPCe2BtcVUJJZ6teLFib89Xkt+vTnqDvmOxGKCaJYpuYbnx6ES7AC/82bTf0rpIvy0bUtw4VgKLjv00e8/2Q==}
+  '@astrojs/underscore-redirects@1.0.6':
+    resolution: {integrity: sha512-irHa7og7dK27u/82ACMln0m4Npms+vKcCmKwQvyiCeXAfe/9D3BgZmrmQf5R2TBbuj4wdY+YQGVcSh6i1wAC6Q==}
 
-  '@astrojs/vite-plugin-astro@0.1.8':
-    resolution: {integrity: sha512-0Vv7mdFsYnW8ubPxa+5Qbp/QBrG1q1T10ZoVyT/O2RM+3ZgQLvMKljWyx3EMrO6yQTY3smIMVjnkN0ff10PB0w==}
+  '@astrojs/vite-plugin-astro@0.1.10':
+    resolution: {integrity: sha512-lgKNjQsvbKpO1kfAY99/AkqsJlBD80nE9mcDtSq61Q286kZJhd6FOCmZrN3xrpuDdc+n4F6TADMTeq+R0Okq0g==}
     peerDependencies:
       vite: ^8.3.3
 
@@ -1486,8 +1486,8 @@ packages:
     resolution: {integrity: sha512-COROpnaoap1E2F000S62r6A60uHZnmlvomhfyT2DlTcrY1OrBKn2UhH7qn5wTC9zMvD0AY7csdPSNwKP+7WiQw==}
     engines: {node: '>= 0.4'}
 
-  astro@7.5.3:
-    resolution: {integrity: sha512-R1V4+xE3ktJz8q1Tq8237oboYMC28Fh38t0pUx/A7NycT7e+GiAqh77aKHD2NzmG89UqgXYXbAz/cN0JSsraaA==}
+  astro@7.5.8:
+    resolution: {integrity: sha512-JwkDjqJoAkypbviN1ogw2eeuAjn2fIQ0bfpOw213wp/gGaxnwOh7UBsgs0qSDlFaU6oymkOi1+vMy/k5zDPKyA==}
     engines: {node: '>=22.23.4', npm: '>=9.6.5', pnpm: '>=7.1.0'}
     hasBin: true
     peerDependencies:
@@ -2775,12 +2775,12 @@ snapshots:
       '@emnapi/runtime': 2.0.0-beta.3
       '@napi-rs/wasm-runtime': 1.2.7(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)
 
-  '@astrojs/cloudflare@15.0.0(@types/node@26.6.12)(astro@7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(jiti@2.7.0)(workerd@1.20261217.1)(yaml@2.9.1)':
+  '@astrojs/cloudflare@15.0.1(@types/node@26.6.12)(astro@7.5.8(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(jiti@2.7.0)(workerd@1.20261217.1)(yaml@2.9.1)':
     dependencies:
-      '@astrojs/internal-helpers': 0.14.1
-      '@astrojs/underscore-redirects': 1.0.5
+      '@astrojs/internal-helpers': 0.14.2
+      '@astrojs/underscore-redirects': 1.0.6
       '@cloudflare/vite-plugin': 2.2.3(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(workerd@1.20261217.1)
-      astro: 7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+      astro: 7.5.8(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
       piccolore: 0.1.3
       prismjs: 1.30.0
       vite: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
@@ -2856,7 +2856,7 @@ snapshots:
     transitivePeerDependencies:
       - '@typescript-eslint/types'
 
-  '@astrojs/internal-helpers@0.14.1':
+  '@astrojs/internal-helpers@0.14.2':
     dependencies:
       '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
@@ -2869,7 +2869,7 @@ snapshots:
 
   '@astrojs/markdown-satteri@0.5.1':
     dependencies:
-      '@astrojs/internal-helpers': 0.14.1
+      '@astrojs/internal-helpers': 0.14.2
       '@astrojs/prism': 4.1.2
       github-slugger: 2.0.0
       satteri: 0.11.7
@@ -2878,7 +2878,7 @@ snapshots:
     dependencies:
       prismjs: 1.30.0
 
-  '@astrojs/runtime@0.1.5':
+  '@astrojs/runtime@0.1.9':
     dependencies:
       '@oslojs/encoding': 1.1.0
       clsx: 2.1.1
@@ -2900,13 +2900,13 @@ snapshots:
       '@astrojs/astro2tsx': 0.1.6
       vscode-jsonrpc: 10.0.2
 
-  '@astrojs/underscore-redirects@1.0.5': {}
+  '@astrojs/underscore-redirects@1.0.6': {}
 
-  '@astrojs/vite-plugin-astro@0.1.8(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))':
+  '@astrojs/vite-plugin-astro@0.1.10(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@astrojs/compiler-rs': 0.6.0
-      '@astrojs/internal-helpers': 0.14.1
-      '@astrojs/runtime': 0.1.5
+      '@astrojs/internal-helpers': 0.14.2
+      '@astrojs/runtime': 0.1.9
       common-ancestor-path: 2.0.0
       devalue: 6.0.4
       magic-string: 1.5.3
@@ -3928,14 +3928,14 @@ snapshots:
 
   aria-query@5.3.2: {}
 
-  astro@7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1):
+  astro@7.5.8(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1):
     dependencies:
       '@astrojs/compiler-rs': 0.6.0
-      '@astrojs/internal-helpers': 0.14.1
+      '@astrojs/internal-helpers': 0.14.2
       '@astrojs/markdown-satteri': 0.5.1
-      '@astrojs/runtime': 0.1.5
+      '@astrojs/runtime': 0.1.9
       '@astrojs/telemetry': 3.4.2
-      '@astrojs/vite-plugin-astro': 0.1.8(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+      '@astrojs/vite-plugin-astro': 0.1.10(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       '@capsizecss/unpack': 4.0.1
       '@clack/prompts': 1.9.0
       '@oslojs/encoding': 1.1.0

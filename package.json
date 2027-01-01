@@ -20,7 +20,7 @@
     "cf-check": "cf workers types && git diff --exit-code -- .cloudflare/types"
   },
   "devDependencies": {
-    "@astrojs/cloudflare": "15.0.0",
+    "@astrojs/cloudflare": "15.0.1",
     "@astrojs/compiler-rs": "0.6.0",
     "@astrojs/markdown-satteri": "0.5.1",
     "@astrojs/sitemap": "3.7.8",
@@ -33,7 +33,7 @@
     "@cloudflare/vite-plugin": "2.2.3",
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
-    "astro": "7.5.3",
+    "astro": "7.5.8",
     "auth": "1.8.0-beta.13",
     "better-auth": "1.8.0-beta.13",
     "browserslist": "4.30.0",
